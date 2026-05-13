@@ -1,0 +1,43 @@
+﻿@model TouristGuide.Models.Attraction
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <img src="@Model.PhotoUrl" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Name" />
+
+        <h4>История</h4>
+        <p>@Model.History</p>
+
+        <p>
+            <strong>Город:</strong> @Model.City?.Name
+        </p>
+
+        <p>
+            <strong>Часы работы:</strong> @Model.OpeningHours
+        </p>
+
+        <p>
+            <strong>Стоимость посещения:</strong>
+            @if (Model.Price.HasValue && Model.Price > 0)
+            {
+                <span>@Model.Price руб.</span>
+            }
+            else
+            {
+                <span>Бесплатно</span>
+            }
+        </p>
+    </div>
+</div>
+
+<a asp-controller="Cities"
+       asp-action="Details"
+       asp-route-id="@Model.CityId"
+       class="btn btn-secondary">
+    Назад к городу
+</a>

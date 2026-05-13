@@ -1,0 +1,64 @@
+﻿@model TouristGuide.Models.City
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <img src="@Model.PhotoUrl" class="img-fluid rounded shadow-sm mb-3" alt="@Model.Name" />
+
+        <h4>Информация о городе</h4>
+
+        <p>
+            <strong>Регион:</strong> @Model.Region
+        </p>
+
+        <p>
+            <strong>Население:</strong> @Model.Population
+        </p>
+
+        <p>
+            <strong>История:</strong> @Model.History
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h4>Герб</h4>
+        <img src="@Model.CoatOfArmsUrl" class="img-fluid rounded border p-2" style="max-height: 250px;" alt="Герб @Model.Name" />
+    </div>
+</div>
+
+<h2>Достопримечательности</h2>
+
+<div class="row">
+    @foreach (var attraction in Model.Attractions)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="@attraction.PhotoUrl" class="card-img-top" style="height: 200px; object-fit: cover;" alt="@attraction.Name" />
+
+                <div class="card-body">
+                    <h5 class="card-title">@attraction.Name</h5>
+
+                    <p class="card-text">
+                        @attraction.ShortDescription
+                    </p>
+
+                    <a asp-controller="Attractions"
+                           asp-action="Details"
+                           asp-route-id="@attraction.Id"
+                           class="btn btn-outline-primary">
+                        Подробнее
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Назад к списку городов
+</a>
